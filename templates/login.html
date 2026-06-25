@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>Gestão de Serviços</title>
+  <meta name="description" content="Sistema profissional de gestão de serviços." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:        #1B4F8C;
+      --blue-dark:   #133A6B;
+      --blue-light:  #2E6AB0;
+      --turq:        #1ABC9C;
+      --turq-dark:   #17A589;
+      --turq-light:  #48C9B0;
+      --gold:        #C8960C;
+      --gold-light:  #F0B429;
+      --gold-bg:     #FFF8E7;
+      --white:       #FFFFFF;
+      --gray-50:     #F8FAFC;
+      --gray-100:    #F1F5F9;
+      --gray-200:    #E2E8F0;
+      --gray-300:    #CBD5E1;
+      --gray-400:    #94A3B8;
+      --gray-500:    #64748B;
+      --gray-600:    #475569;
+      --gray-700:    #334155;
+      --gray-900:    #0F172A;
+      --danger:      #E53E3E;
+      --danger-light:#FFF5F5;
+      --shadow-sm:   0 1px 3px rgba(0,0,0,.10), 0 1px 2px rgba(0,0,0,.06);
+      --shadow-md:   0 4px 12px rgba(0,0,0,.10), 0 2px 4px rgba(0,0,0,.06);
+      --shadow-lg:   0 10px 25px rgba(0,0,0,.12), 0 4px 8px rgba(0,0,0,.06);
+      --radius:      12px;
+      --radius-sm:   8px;
+    }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-700);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ══ LOGIN ══ */
+    #page-login {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 50%, var(--blue-light) 100%);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    #page-login::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.04);
+      top: -200px; right: -150px;
+      pointer-events: none;
+    }
+    #page-login::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(26,188,156,.10);
+      bottom: -100px; left: -100px;
+      pointer-events: none;
+    }
+    .login-card {
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255,255,255,.05);
+      padding: 48px 44px;
+      width: 100%; max-width: 440px;
+      position: relative; z-index: 1;
+    }
+    .login-logo { text-align: center; margin-bottom: 36px; }
+    .login-logo .icon-wrap {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--turq) 100%);
+      border-radius: 18px;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(27,79,140,.30);
+    }
+    .login-logo .icon-wrap svg { width: 36px; height: 36px; color: #fff; }
+    .login-logo h1 { font-size: 22px; font-weight: 800; color: var(--blue-dark); letter-spacing: -.5px; }
+    .login-logo p  { font-size: 13px; color: var(--gray-400); margin-top: 4px; font-weight: 500; }
+    .gold-divider {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+      border-radius: 2px; margin: 0 auto 28px; width: 60px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--gray-600); margin-bottom: 7px; }
+    .input-wrap { position: relative; }
+    .input-wrap svg {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      width: 18px; height: 18px; color: var(--gray-400); pointer-events: none;
+    }
+    .form-group input {
+      width: 100%; padding: 12px 14px 12px 42px;
+      border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+      font-size: 14px; font-family: inherit; color: var(--gray-900);
+      background: var(--gray-50); outline: none;
+      transition: border-color .15s, box-shadow .15s, background .15s;
+    }
+    .form-group input:focus {
+      border-color: var(--blue); background: var(--white);
+      box-shadow: 0 0 0 3px rgba(27,79,140,.12);
+    }
+    .form-group input::placeholder { color: var(--gray-400); }
+    .btn-login {
+      width: 100%; padding: 13px;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+      color: var(--white); font-size: 15px; font-weight: 700; font-family: inherit;
+      border: none; border-radius: var(--radius-sm); cursor: pointer;
+      box-shadow: 0 4px 14px rgba(27,79,140,.35); margin-top: 8px;
+      transition: transform .15s, box-shadow .15s, filter .15s;
+    }
+    .btn-login:hover { filter: brightness(1.06); box-shadow: 0 6px 20px rgba(27,79,140,.45); transform: translateY(-1px); }
+    .btn-login:active { transform: translateY(0); }
+    .login-footer { text-align: center; margin-top: 24px; font-size: 12px; color: var(--gray-400); }
+    .login-error {
+      background: var(--danger-light); border: 1px solid #FEB2B2; color: var(--danger);
+      border-radius: var(--radius-sm); padding: 11px 14px; font-size: 13px; font-weight: 500;
+      margin-bottom: 18px; display: flex; align-items: center; gap: 8px;
+    }
+
+    /* ══ DASHBOARD ══ */
+    #page-dashboard { min-height: 100vh; display: flex; flex-direction: column; }
+
+    .header {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 70%, var(--blue-light) 100%);
+      color: var(--white); padding: 0 24px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(27,79,140,.30);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .header-brand { display: flex; align-items: center; gap: 12px; }
+    .header-icon {
+      width: 38px; height: 38px; background: rgba(255,255,255,.15);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    }
+    .header-icon svg { width: 20px; height: 20px; color: #fff; }
+    .header-brand-text h1 { font-size: 16px; font-weight: 800; letter-spacing: -.3px; }
+    .header-brand-text p  { font-size: 11px; opacity: .65; font-weight: 500; }
+    .header-right { display: flex; align-items: center; gap: 12px; }
+    .header-user  { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; opacity: .9; }
+    .header-user-avatar {
+      width: 32px; height: 32px; background: var(--turq); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
+    }
+    .btn-logout {
+      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.20);
+      color: var(--white); font-size: 13px; font-weight: 600; font-family: inherit;
+      padding: 7px 14px; border-radius: 8px; cursor: pointer;
+      display: flex; align-items: center; gap: 6px; transition: background .15s;
+    }
+    .btn-logout:hover { background: rgba(255,255,255,.25); }
+    .btn-logout svg { width: 15px; height: 15px; }
+
+    .main-content { flex: 1; padding: 28px 24px 40px; max-width: 1100px; width: 100%; margin: 0 auto; }
+
+    .alert {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 18px; border-radius: var(--radius-sm);
+      font-size: 14px; font-weight: 600; margin-bottom: 24px;
+    }
+    .alert-warning { background: var(--gold-bg); border: 1.5px solid var(--gold-light); color: #92620A; }
+    .alert-success { background: #F0FFF4; border: 1.5px solid #68D391; color: #276749; }
+    .alert svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .stats-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px; margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--white); border-radius: var(--radius); padding: 22px 24px;
+      box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200);
+      display: flex; align-items: center; gap: 18px;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .stat-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .stat-icon svg { width: 26px; height: 26px; }
+    .stat-icon.blue { background: rgba(27,79,140,.10); color: var(--blue); }
+    .stat-icon.turq { background: rgba(26,188,156,.12); color: var(--turq-dark); }
+    .stat-icon.gold { background: var(--gold-bg); color: var(--gold); }
+    .stat-label { font-size: 12px; color: var(--gray-400); font-weight: 600; text-transform: uppercase; letter-spacing: .6px; }
+    .stat-value { font-size: 24px; font-weight: 800; color: var(--gray-900); margin-top: 2px; letter-spacing: -.5px; }
+    .stat-value.gold-val { color: var(--gold); }
+
+    .layout { display: grid; grid-template-columns: 360px 1fr; gap: 24px; align-items: start; }
+
+    .card {
+      background: var(--white); border-radius: var(--radius);
+      box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200); overflow: hidden;
+    }
+    .card::before {
+      content: ''; display: block; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--turq-light));
+    }
+    .card-header {
+      padding: 20px 24px 16px; border-bottom: 1px solid var(--gray-100);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .card-header-icon {
+      width: 34px; height: 34px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-header-icon.blue { background: rgba(27,79,140,.10); color: var(--blue); }
+    .card-header-icon.turq { background: rgba(26,188,156,.12); color: var(--turq-dark); }
+    .card-header-icon svg { width: 18px; height: 18px; }
+    .card-header h2 { font-size: 15px; font-weight: 700; color: var(--gray-900); }
+    .card-header p  { font-size: 12px; color: var(--gray-400); }
+    .card-body { padding: 22px 24px; }
+
+    .form-field { margin-bottom: 16px; }
+    .form-field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--gray-600); margin-bottom: 6px; }
+    .form-field input {
+      width: 100%; padding: 10px 13px;
+      border: 1.5px solid var(--gray-200); border-radius: 8px;
+      font-size: 14px; font-family: inherit; color: var(--gray-900);
+      background: var(--gray-50); outline: none;
+      transition: border-color .15s, box-shadow .15s, background .15s;
+    }
+    .form-field input:focus {
+      border-color: var(--blue); background: var(--white);
+      box-shadow: 0 0 0 3px rgba(27,79,140,.10);
+    }
+    .form-field input::placeholder { color: var(--gray-400); }
+    .btn-add {
+      width: 100%; padding: 12px;
+      background: linear-gradient(135deg, var(--turq-dark) 0%, var(--turq) 100%);
+      color: var(--white); font-size: 14px; font-weight: 700; font-family: inherit;
+      border: none; border-radius: 8px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 4px 12px rgba(26,188,156,.30); margin-top: 4px;
+      transition: filter .15s, transform .15s, box-shadow .15s;
+    }
+    .btn-add:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(26,188,156,.40); }
+    .btn-add:active { transform: translateY(0); }
+    .btn-add svg { width: 17px; height: 17px; }
+
+    .search-wrap {
+      position: relative; padding: 16px 24px; border-bottom: 1px solid var(--gray-100);
+    }
+    .search-wrap input {
+      width: 100%; padding: 10px 13px 10px 40px;
+      border: 1.5px solid var(--gray-200); border-radius: 8px;
+      font-size: 14px; font-family: inherit; color: var(--gray-900);
+      background: var(--gray-50); outline: none;
+      transition: border-color .15s, box-shadow .15s, background .15s;
+    }
+    .search-wrap input:focus {
+      border-color: var(--turq); background: var(--white);
+      box-shadow: 0 0 0 3px rgba(26,188,156,.12);
+    }
+    .search-wrap input::placeholder { color: var(--gray-400); }
+    .search-wrap svg {
+      position: absolute; left: 37px; top: 50%; transform: translateY(-50%);
+      width: 17px; height: 17px; color: var(--gray-400); pointer-events: none;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 480px; }
+    thead th {
+      padding: 11px 18px; text-align: left;
+      font-size: 11.5px; font-weight: 700; color: var(--gray-400);
+      text-transform: uppercase; letter-spacing: .7px;
+      background: var(--gray-50); border-bottom: 1px solid var(--gray-100);
+    }
+    tbody tr { border-bottom: 1px solid var(--gray-100); transition: background .12s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(27,79,140,.03); }
+    tbody td { padding: 14px 18px; font-size: 14px; color: var(--gray-700); vertical-align: middle; }
+    .td-id     { font-size: 12px; color: var(--gray-400); font-weight: 600; }
+    .td-client { font-weight: 600; color: var(--gray-900); }
+    .td-service {
+      display: inline-flex; align-items: center;
+      background: rgba(27,79,140,.07); color: var(--blue);
+      padding: 3px 10px; border-radius: 20px; font-size: 12.5px; font-weight: 600;
+    }
+    .td-value { font-weight: 700; color: var(--gray-900); }
+    .td-date  { color: var(--gray-400); font-size: 13px; }
+    .btn-del {
+      background: var(--danger-light); color: var(--danger);
+      border: 1px solid #FEB2B2; border-radius: 7px;
+      padding: 6px 12px; font-size: 12.5px; font-weight: 600; font-family: inherit;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      transition: background .12s, transform .12s;
+    }
+    .btn-del:hover { background: #FFF0F0; transform: scale(1.04); }
+    .btn-del svg { width: 14px; height: 14px; }
+
+    .empty-state { text-align: center; padding: 56px 20px; color: var(--gray-400); }
+    .empty-icon {
+      width: 72px; height: 72px; background: var(--gray-100); border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center; margin-bottom: 18px;
+    }
+    .empty-icon svg { width: 34px; height: 34px; color: var(--gray-300); }
+    .empty-state h3 { font-size: 16px; font-weight: 700; color: var(--gray-600); margin-bottom: 6px; }
+    .empty-state p  { font-size: 14px; }
+
+    .table-footer {
+      padding: 14px 18px; background: var(--gray-50); border-top: 1px solid var(--gray-100);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .table-footer span { font-size: 13px; color: var(--gray-400); font-weight: 500; }
+    .total-badge {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--white); padding: 6px 16px; border-radius: 20px;
+      font-size: 13.5px; font-weight: 800; box-shadow: 0 2px 8px rgba(200,150,12,.25);
+    }
+
+    /* ─── RESPONSIVO ─── */
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .main-content { padding: 20px 14px 32px; }
+      .header { padding: 0 16px; }
+      .header-brand-text p { display: none; }
+      .login-card { padding: 36px 24px; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .stat-value { font-size: 20px; }
+      .card-body { padding: 18px 16px; }
+      .card-header { padding: 16px 18px 14px; }
+      .btn-logout span { display: none; }
+    }
+    @media (max-width: 400px) { .stats-row { grid-template-columns: 1fr; } }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 6px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gray-400); }
+  </style>
+</head>
+<body>
+
+<!-- ════ LOGIN ════ -->
+<div id="page-login">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="icon-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/>
+        </svg>
+      </div>
+      <h1>GestãoServ</h1>
+      <p>Sistema de Gerenciamento de Serviços</p>
+    </div>
+    <div class="gold-divider"></div>
+    <div id="login-error" class="login-error hidden">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>
+      </svg>
+      Usuário ou senha incorretos.
+    </div>
+    <form id="login-form" autocomplete="off">
+      <div class="form-group">
+        <label>Usuário</label>
+        <div class="input-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+          </svg>
+          <input type="text" id="login-user" placeholder="Digite seu usuário" autocomplete="username" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Senha</label>
+        <div class="input-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+          </svg>
+          <input type="password" id="login-senha" placeholder="Digite sua senha" autocomplete="current-password" />
+        </div>
+      </div>
+      <button type="submit" class="btn-login">Entrar no Sistema</button>
+    </form>
+    <p class="login-footer">© 2025 GestãoServ · Sistema Profissional</p>
+  </div>
+</div>
+
+<!-- ════ DASHBOARD ════ -->
+<div id="page-dashboard" class="hidden">
+  <header class="header">
+    <div class="header-brand">
+      <div class="header-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/>
+        </svg>
+      </div>
+      <div class="header-brand-text">
+        <h1>GestãoServ</h1>
+        <p>Painel de Controle</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="header-user">
+        <div class="header-user-avatar">A</div>
+        <span>Bruno</span>
+      </div>
+      <button class="btn-logout" onclick="logout()">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"/>
+        </svg>
+        <span>Sair</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div id="dash-alert" class="hidden"></div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon blue">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <div class="stat-label">Clientes</div>
+          <div class="stat-value" id="stat-clientes">0</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon turq">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <div class="stat-label">Serviços</div>
+          <div class="stat-value" id="stat-servicos">0</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon gold">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <div class="stat-label">Receita Total</div>
+          <div class="stat-value gold-val" id="stat-total">R$ 0,00</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <!-- Formulário -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-header-icon blue">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+            </svg>
+          </div>
+          <div><h2>Novo Serviço</h2><p>Cadastrar serviço prestado</p></div>
+        </div>
+        <div class="card-body">
+          <form id="service-form" autocomplete="off">
+            <div class="form-field">
+              <label>Nome do Cliente</label>
+              <input type="text" id="f-cliente" placeholder="Ex: João Silva" required />
+            </div>
+            <div class="form-field">
+              <label>Id pix</label>
+              <input type="text" id="f-servico" placeholder="Ex: E10573521202606210327qKn00caAuoI" required />
+            </div>
+            <div class="form-field">
+              <label>Valor (R$)</label>
+              <input type="text" id="f-valor" placeholder="Ex: 250,00" required />
+            </div>
+            <button type="submit" class="btn-add">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+              </svg>
+              Cadastrar Serviço
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tabela -->
+      <div class="card table-card">
+        <div class="card-header">
+          <div class="card-header-icon turq">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+            </svg>
+          </div>
+          <div><h2>Serviços Cadastrados</h2><p>Histórico completo</p></div>
+        </div>
+        <div class="search-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 15.803 7.5 7.5 0 0016.803 15.803z"/>
+          </svg>
+          <input type="search" id="search-input" placeholder="Buscar por cliente ou Id Pix..." />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th><th>Cliente</th><th>Id Pix</th><th>Valor</th><th>Data</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+          <div id="empty-state" class="empty-state hidden">
+            <div class="empty-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/>
+              </svg>
+            </div>
+            <h3 id="empty-title">Nenhum serviço cadastrado</h3>
+            <p id="empty-msg">Utilize o formulário ao lado para adicionar o primeiro serviço.</p>
+          </div>
+        </div>
+        <div class="table-footer" id="table-footer">
+          <span id="footer-count">0 registros</span>
+          <span class="total-badge" id="footer-total">Total: R$ 0,00</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  const KEY_DATA    = 'gs_servicos';
+  const KEY_SESSION = 'gs_logado';
+  const KEY_NEXT_ID = 'gs_next_id';
+
+  function getServicos() {
+    try { return JSON.parse(localStorage.getItem(KEY_DATA) || '[]'); } catch { return []; }
+  }
+  function saveServicos(arr) { localStorage.setItem(KEY_DATA, JSON.stringify(arr)); }
+  function getNextId() {
+    const id = parseInt(localStorage.getItem(KEY_NEXT_ID) || '1', 10);
+    localStorage.setItem(KEY_NEXT_ID, String(id + 1));
+    return id;
+  }
+  function isLogado() { return sessionStorage.getItem(KEY_SESSION) === '1'; }
+
+  function showLogin() {
+    document.getElementById('page-login').classList.remove('hidden');
+    document.getElementById('page-dashboard').classList.add('hidden');
+    document.getElementById('login-user').value = '';
+    document.getElementById('login-senha').value = '';
+    document.getElementById('login-error').classList.add('hidden');
+  }
+  function showDashboard() {
+    document.getElementById('page-login').classList.add('hidden');
+    document.getElementById('page-dashboard').classList.remove('hidden');
+    renderTable(getServicos());
+  }
+  function logout() { sessionStorage.removeItem(KEY_SESSION); showLogin(); }
+
+  function today() { return new Date().toISOString().slice(0, 10); }
+  function fmtDate(str) { if (!str) return '—'; const [y,m,d] = str.split('-'); return `${d}/${m}/${y}`; }
+  function fmtMoney(v) { return Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+  function norm(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function filtrar(dados, busca) {
+    if (!busca) return dados;
+    const q = norm(busca);
+    return dados.filter(d => norm(d.cliente).includes(q) || norm(d.servico).includes(q));
+  }
+  function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  document.getElementById('login-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const user  = document.getElementById('login-user').value.trim();
+    const senha = document.getElementById('login-senha').value;
+    if (user === 'Bruno' && senha === 'leolindo') {
+      sessionStorage.setItem(KEY_SESSION, '1');
+      showDashboard();
+    } else {
+      document.getElementById('login-error').classList.remove('hidden');
+      document.getElementById('login-senha').value = '';
+      document.getElementById('login-senha').focus();
+    }
+  });
+
+  document.getElementById('service-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const cliente  = document.getElementById('f-cliente').value.trim();
+    const servico  = document.getElementById('f-servico').value.trim();
+    const valor    = parseFloat(document.getElementById('f-valor').value.trim().replace(',', '.'));
+    if (!cliente || !servico || isNaN(valor) || valor < 0) return;
+    const dados = getServicos();
+    if (dados.some(d => norm(d.servico) === norm(servico))) {
+      showAlert('warning', '⚠ Serviço já cadastrado! Tente outro nome.'); return;
+    }
+    dados.unshift({ id: getNextId(), cliente, servico, valor, data: today() });
+    saveServicos(dados);
+    showAlert('success', '✓ Serviço cadastrado com sucesso!');
+    document.getElementById('service-form').reset();
+    renderTable(filtrar(dados, document.getElementById('search-input').value.trim()));
+  });
+
+  document.getElementById('search-input').addEventListener('input', function() {
+    renderTable(filtrar(getServicos(), this.value.trim()));
+  });
+
+  function deleteServico(id) {
+    const dados = getServicos().filter(d => d.id !== id);
+    saveServicos(dados);
+    renderTable(filtrar(dados, document.getElementById('search-input').value.trim()));
+    updateStats(dados);
+  }
+
+  function renderTable(dados) {
+    const tbody    = document.getElementById('table-body');
+    const empty    = document.getElementById('empty-state');
+    const footer   = document.getElementById('table-footer');
+    const searchVal = document.getElementById('search-input').value.trim();
+    updateStats(getServicos());
+    if (dados.length === 0) {
+      tbody.innerHTML = '';
+      empty.classList.remove('hidden');
+      footer.style.opacity = '.5';
+      document.getElementById('empty-title').textContent = searchVal ? 'Nenhum resultado encontrado' : 'Nenhum serviço cadastrado';
+      document.getElementById('empty-msg').textContent   = searchVal ? `Nenhum serviço corresponde a "${searchVal}".` : 'Utilize o formulário ao lado para adicionar o primeiro serviço.';
+      document.getElementById('footer-count').textContent = '0 registros';
+      document.getElementById('footer-total').textContent = 'Total: R$ 0,00';
+      return;
+    }
+    empty.classList.add('hidden');
+    footer.style.opacity = '1';
+    const total = dados.reduce((acc, d) => acc + d.valor, 0);
+    document.getElementById('footer-count').textContent = `${dados.length} registro${dados.length > 1 ? 's' : ''}`;
+    document.getElementById('footer-total').textContent = `Total: ${fmtMoney(total)}`;
+    tbody.innerHTML = dados.map(d => `
+      <tr>
+        <td class="td-id">#${d.id}</td>
+        <td class="td-client">${escHtml(d.cliente)}</td>
+        <td><span class="td-service">${escHtml(d.servico)}</span></td>
+        <td class="td-value">${fmtMoney(d.valor)}</td>
+        <td class="td-date">${fmtDate(d.data)}</td>
+        <td>
+          <button class="btn-del" onclick="deleteServico(${d.id})">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
+            </svg>
+            Excluir
+          </button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function updateStats(dados) {
+    const clientes = new Set(dados.map(d => norm(d.cliente))).size;
+    const total    = dados.reduce((acc, d) => acc + d.valor, 0);
+    document.getElementById('stat-clientes').textContent = clientes;
+    document.getElementById('stat-servicos').textContent = dados.length;
+    document.getElementById('stat-total').textContent    = fmtMoney(total);
+  }
+
+  let alertTimer = null;
+  function showAlert(type, msg) {
+    const el = document.getElementById('dash-alert');
+    el.className = `alert alert-${type}`;
+    el.innerHTML = `
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        ${type === 'warning'
+          ? '<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/>'
+          : '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'}
+      </svg> ${msg}`;
+    el.classList.remove('hidden');
+    if (alertTimer) clearTimeout(alertTimer);
+    alertTimer = setTimeout(() => el.classList.add('hidden'), 3500);
+  }
+
+  isLogado() ? showDashboard() : showLogin();
+</script>
+</body>
+</html>
